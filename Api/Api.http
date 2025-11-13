@@ -1,0 +1,27 @@
+@Api_HostAddress = https://localhost:7123
+@TenantId = tenant-1
+@Plan = Free
+@TOKEN = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0ZW5hbnRfaWQiOiJ0ZW5hbnQtMSIsInBsYW4iOiJmcmVlIiwiZXhwIjoxNzYzMDMwNzE0LCJpc3MiOiJNdWx0aVRlbmFudEFwaSIsImF1ZCI6Ik11bHRpVGVuYW50QXBpVXNlcnMifQ.JPGmkbTdY088gnJ2U0cq8EeAUZdgh21kV4orel84zjg
+# After you POST to /token, copy the returned "token" value and paste it into the TOKEN variable below (or use your REST client environment support).
+
+### Generate a JWT for a tenant (POST /token)
+POST {{Api_HostAddress}}/api/token
+Content-Type: application/json
+
+{
+  "TenantId": "{{TenantId}}",
+  "Plan": "{{Plan}}"
+}
+
+###
+
+### Get books (unauthenticated - expected 401)
+GET {{Api_HostAddress}}/api/book
+Accept: application/json
+
+###
+
+### Get books (authenticated) - replace {{TOKEN}} with the token value from the /token response
+GET {{Api_HostAddress}}/api/book
+Accept: application/json
+Authorization: Bearer {{TOKEN}}
